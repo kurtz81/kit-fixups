@@ -1432,7 +1432,7 @@ libvirt_python:
     - libvirt-python:
 
 
-ovs_pypi:
+setuptools_helm_pypi:
   generator: builtin-pypi
   template:
     engine: helm
@@ -1455,3 +1455,21 @@ ovs_pypi:
           desc: Open vSwitch library
           homepage: http://www.openvswitch.org/ https://pypi.org/project/ovs/
           license: Apache-2.0
+          
+    - jaraco-context:
+        pypi_name: jaraco_context
+        pydeps:
+          py:all:runtime:
+            - setuptools
+        selector:
+          - '<6.1.2'
+        vars:
+          license: MIT
+          body: |
+            src_prepare() {
+              sed -i -e 's/license = "MIT"/license = { text = "MIT" }/' \
+                -e '/^license-files.*/d' \
+                pyproject.toml || die
+              distutils-r1_src_prepare
+            }
+

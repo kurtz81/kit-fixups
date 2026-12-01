@@ -69,6 +69,7 @@ target:
     - pkg: dev-python/pygments
     - pkg: dev-python/qrcode
     - pkg: dev-python/importlib_metadata
+    - pkg: dev-python/jaraco-context
     - pkg: dev-python/jeepney
     - pkg: dev-python/jinja
     - pkg: dev-python/rich
